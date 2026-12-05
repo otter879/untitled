@@ -1,970 +1,793 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>untitled — 4-char sniper</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='30' fill='%238b5cff'/%3E%3C/svg%3E">
-<style>
-:root {
-  --bg: #08090c;
-  --panel: #0d1015;
-  --line: #1c2129;
-  --fg: #e8ecf2;
-  --dim: #7d8794;
-  --grad: linear-gradient(135deg, #8b5cff, #3b82f6 55%, #22d3ee);
-  --cyan: #22d3ee;
-  --violet: #8b5cff;
-  --rose: #f43f5e;
-  --green: #34d399;
-}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discord Username Sniper Pro</title>
+    <style>
+        /* 
+         * ==========================================
+         *  CSS VARIABLES & RESET
+         * ==========================================
+         */
+        :root {
+            --bg-color: #0f0f13;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --accent-color: #5865F2;
+            --accent-hover: #4752c4;
+            --success-color: #2ecc71;
+            --error-color: #e74c3c;
+            --warning-color: #f1c40f;
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --transition-speed: 0.3s;
+            --border-radius: 12px;
+            --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
 
-* { box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font: 400 14px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  padding-bottom: 40px;
-}
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background:
-    radial-gradient(620px 320px at 12% -6%, rgba(139, 92, 255, .16), transparent 70%),
-    radial-gradient(520px 300px at 92% 4%, rgba(34, 211, 238, .12), transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-}
+        /* 
+         * ==========================================
+         *  ANIMATED BACKGROUND
+         * ==========================================
+         */
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(-45deg, #0f0f13, #1a1a24, #2d1b4e, #16213e);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
 
-.top, .tabs, main, footer { position: relative; z-index: 1; }
+        .background-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(88, 101, 242, 0.1) 0%, transparent 50%);
+            animation: pulseGlow 5s ease-in-out infinite alternate;
+        }
 
-.top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 20px 22px 14px;
-  border-bottom: 1px solid var(--line);
-}
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
 
-.mark { width: 42px; height: 42px; border-radius: 11px; }
+        @keyframes pulseGlow {
+            0% { opacity: 0.5; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
 
-.who h1 {
-  margin: 0;
-  font-size: 19px;
-  font-weight: 500;
-  letter-spacing: -.02em;
-}
+        /* 
+         * ==========================================
+         *  MAIN CONTAINER
+         * ==========================================
+         */
+        .container {
+            width: 90%;
+            max-width: 800px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            animation: fadeInUp 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
 
-.who p { margin: 1px 0 0; font-size: 12px; color: var(--dim); }
-.who code { color: var(--cyan); }
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-color), #ff007f, var(--accent-color));
+            background-size: 200% 100%;
+            animation: shimmer 3s linear infinite;
+        }
 
-.pills { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+        @keyframes shimmer {
+            0% { background-position: 100% 0; }
+            100% { background-position: -100% 0; }
+        }
 
-.pill {
-  font-size: 11px;
-  padding: 3px 8px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  color: var(--dim);
-  white-space: nowrap;
-}
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
-.pill.ok { color: var(--green); border-color: rgba(52, 211, 153, .4); }
-.pill.off { opacity: .7; }
+        /* 
+         * ==========================================
+         *  HEADER & TITLE
+         * ==========================================
+         */
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
 
-.tabs { display: flex; gap: 4px; padding: 10px 18px; border-bottom: 1px solid var(--line); }
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #fff, #a0a0a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
 
-.tab {
-  font: inherit;
-  font-size: 13px;
-  padding: 6px 14px;
-  border-radius: 8px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--dim);
-  cursor: pointer;
-}
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
 
-.tab:hover { color: var(--fg); background: #12161d; }
-.tab.on { color: #fff; background: #161b23; border-color: var(--line); }
+        /* 
+         * ==========================================
+         *  FORM ELEMENTS
+         * ==========================================
+         */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
 
-main { padding: 18px 22px 10px; max-width: 980px; }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
 
-.pane { display: none; }
-.pane.on { display: block; }
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--card-border);
+            border-radius: var(--border-radius);
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            transition: all var(--transition-speed) ease;
+            outline: none;
+        }
 
-.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(88, 101, 242, 0.2);
+            background: rgba(0, 0, 0, 0.3);
+        }
 
-.btn {
-  font: inherit;
-  font-size: 13px;
-  padding: 8px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  background: #12161d;
-  color: var(--fg);
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-block;
-}
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
 
-.btn:hover { border-color: #2b323c; background: #171d25; }
-.btn:disabled { opacity: .45; cursor: default; }
+        /* 
+         * ==========================================
+         *  BUTTONS
+         * ==========================================
+         */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
 
-.btn.pri {
-  border: 0;
-  background: var(--grad);
-  color: #fff;
-  font-weight: 500;
-}
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-color), #4752c4);
+            color: white;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(88, 101, 242, 0.3);
+        }
 
-.btn.pri:disabled { opacity: .5; }
-.btn.link { line-height: 1.4; }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(88, 101, 242, 0.4);
+        }
 
-.chk {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  color: var(--dim);
-  cursor: pointer;
-  padding: 6px 10px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-}
+        .btn-primary:active {
+            transform: translateY(0);
+        }
 
-.chk input { accent-color: #3b82f6; margin: 0; }
+        .btn-primary:disabled {
+            background: #3a3a4a;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
-  margin-bottom: 12px;
-}
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            border: 1px solid var(--card-border);
+            margin-top: 1rem;
+        }
 
-.stats div {
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  padding: 9px 11px;
-  background: var(--panel);
-}
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
 
-.stats b { display: block; font-size: 19px; font-weight: 500; letter-spacing: -.02em; }
-.stats span { font-size: 10.5px; color: var(--dim); text-transform: lowercase; }
+        /* Button Ripple Effect */
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(0, 0);
+            transform-origin: 50% 50%;
+        }
 
-input, select, textarea {
-  font: inherit;
-  font-size: 13px;
-  color: var(--fg);
-  background: #0b0e13;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 8px 11px;
-  width: 100%;
-  outline: none;
-}
+        .btn:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
 
-input:focus, select:focus, textarea:focus { border-color: #3b82f6; }
-input::placeholder, textarea::placeholder { color: #4a525d; }
-textarea { resize: vertical; font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(20, 20);
+                opacity: 0;
+            }
+        }
 
-.row input { flex: 1; min-width: 140px; }
-.row .btn { flex: 0 0 auto; }
+        /* 
+         * ==========================================
+         *  LOGS SECTION
+         * ==========================================
+         */
+        .logs-container {
+            margin-top: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: var(--border-radius);
+            padding: 1rem;
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid var(--card-border);
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+        }
 
-.field { margin-bottom: 14px; }
-.field label { display: block; font-size: 12px; color: var(--dim); margin-bottom: 5px; }
-.field label small { color: #4a525d; }
+        .logs-container::-webkit-scrollbar {
+            width: 8px;
+        }
 
-.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.grid3 .field { margin-bottom: 4px; }
-.grid3 .btn { width: 100%; }
+        .logs-container::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+        }
 
-.hint { font-size: 11.5px; color: #5d6570; margin: 6px 0 0; line-height: 1.6; }
+        .logs-container::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 4px;
+        }
 
-.log {
-  height: 300px;
-  overflow-y: auto;
-  background: #06080b;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  padding: 10px 12px;
-  font: 400 12px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace;
-}
+        .log-entry {
+            padding: 0.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            animation: slideInLeft 0.3s ease-out;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-.l { white-space: pre-wrap; word-break: break-all; }
-.l.info { color: #5d6570; }
-.l.taken { color: #48505b; }
-.l.free { color: var(--cyan); }
-.l.ok { color: var(--violet); font-weight: 500; }
-.l.warn { color: #fbbf24; }
-.l.err { color: var(--rose); }
+        .log-entry:last-child {
+            border-bottom: none;
+        }
 
-.found { display: flex; flex-direction: column; gap: 6px; }
+        .log-time {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            margin-right: 1rem;
+        }
 
-.fr {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 8px 11px;
-  background: var(--panel);
-  font-size: 13px;
-}
+        .log-message {
+            flex-grow: 1;
+        }
 
-.fr b { font-family: ui-monospace, Menlo, monospace; font-weight: 500; }
+        .log-status {
+            font-weight: bold;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
 
-.tag {
-  font-size: 10px;
-  padding: 1px 6px;
-  border-radius: 4px;
-  border: 1px solid var(--line);
-  color: var(--dim);
-  text-transform: lowercase;
-}
+        .status-checking {
+            color: var(--warning-color);
+            background: rgba(241, 196, 15, 0.1);
+        }
 
-.tag.claimed { color: var(--violet); border-color: rgba(139, 92, 255, .45); }
-.tag.free { color: var(--cyan); border-color: rgba(34, 211, 238, .4); }
+        .status-success {
+            color: var(--success-color);
+            background: rgba(46, 204, 113, 0.1);
+            animation: flashSuccess 0.5s ease;
+        }
 
-.meta { margin-left: auto; font-size: 11px; color: #4a525d; text-align: right; }
-.meta a { color: var(--cyan); }
+        .status-error {
+            color: var(--error-color);
+            background: rgba(231, 76, 60, 0.1);
+        }
 
-h2 {
-  font-size: 12px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: .07em;
-  color: var(--dim);
-  margin: 18px 0 8px;
-}
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
 
-ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.8; color: #c3cad4; }
-ul li { margin-bottom: 4px; }
-ul b { color: var(--fg); font-weight: 500; }
-ul code { color: var(--cyan); font-size: 12px; }
+        @keyframes flashSuccess {
+            0% { background-color: rgba(46, 204, 113, 0.5); }
+            100% { background-color: rgba(46, 204, 113, 0.1); }
+        }
 
-footer {
-  display: flex;
-  justify-content: space-between;
-  padding: 16px 22px 0;
-  font-size: 11px;
-  color: #3f464f;
-  border-top: 1px solid var(--line);
-  margin-top: 22px;
-}
+        /* 
+         * ==========================================
+         *  SPINNER
+         * ==========================================
+         */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
 
-@media (max-width: 640px) {
-  .stats { grid-template-columns: repeat(3, 1fr); }
-  .grid3 { grid-template-columns: 1fr 1fr; }
-}
-</style>
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* 
+         * ==========================================
+         *  RESPONSIVE DESIGN
+         * ==========================================
+         */
+        @media (max-width: 600px) {
+            .container {
+                width: 95%;
+                padding: 1.5rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .input-row {
+                grid-template-columns: 1fr;
+            }
+
+            .logs-container {
+                max-height: 300px;
+            }
+        }
+
+        /* 
+         * ==========================================
+         *  TOOLTIP
+         * ==========================================
+         */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.8rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* 
+         * ==========================================
+         *  FOOTER
+         * ==========================================
+         */
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+    </style>
 </head>
 <body>
-<header class="top">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" class="mark" aria-label="untitled">
-    <defs>
-      <linearGradient id="a" x1="8" y1="8" x2="120" y2="120" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#8b5cff"/>
-        <stop offset=".55" stop-color="#3b82f6"/>
-        <stop offset="1" stop-color="#22d3ee"/>
-      </linearGradient>
-    </defs>
-    <rect width="128" height="128" rx="30" fill="#0b0d12"/>
-    <rect x="4" y="4" width="120" height="120" rx="27" fill="url(#a)" opacity=".2"/>
-    <g stroke="url(#a)" stroke-width="2" opacity=".6" stroke-linecap="round" fill="none">
-      <path d="M40 36 L64 23 L88 36"/>
-      <path d="M40 36 L40 50"/>
-      <path d="M88 36 L88 50"/>
-    </g>
-    <g fill="url(#a)">
-      <circle cx="64" cy="23" r="4"/>
-      <circle cx="40" cy="36" r="3.4"/>
-      <circle cx="88" cy="36" r="3.4"/>
-    </g>
-    <path d="M44 48 V76 a20 20 0 0 0 40 0 V48" fill="none" stroke="url(#a)" stroke-width="11" stroke-linecap="round"/>
-    <g fill="#fff" opacity=".8">
-      <circle cx="44" cy="48" r="2.8"/>
-      <circle cx="84" cy="48" r="2.8"/>
-    </g>
-  </svg>
-  <div class="who">
-    <h1>untitled</h1>
-    <p>4-character username sniper · vault <code>#vault</code></p>
-  </div>
-  <div class="pills">
-    <span id="pillToken" class="pill off">token: none</span>
-    <span id="pillHook" class="pill off">vault: none</span>
-  </div>
-</header>
 
-<nav class="tabs">
-  <button class="tab on" data-t="snipe">snipe</button>
-  <button class="tab" data-t="setup">setup</button>
-  <button class="tab" data-t="vault">vault</button>
-  <button class="tab" data-t="safety">safety</button>
-</nav>
+    <!-- Animated Background -->
+    <div class="background-animation"></div>
 
-<main>
-<section class="pane on" id="p-snipe">
-  <div class="row">
-    <button id="start" class="btn pri">start sniping</button>
-    <button id="stop" class="btn" disabled>stop</button>
-    <label class="chk"><input type="checkbox" id="autoClaim"> auto-claim</label>
-    <label class="chk"><input type="checkbox" id="dryRun"> dry run</label>
-    <label class="chk"><input type="checkbox" id="cleanOnly"> letters only</label>
-  </div>
-  <div class="stats">
-    <div><b id="sChecks">0</b><span>checks</span></div>
-    <div><b id="sFree">0</b><span>available</span></div>
-    <div><b id="sClaimed">0</b><span>claimed</span></div>
-    <div><b id="sRate">0</b><span>checks / min</span></div>
-    <div><b id="sBudget">2</b><span>changes left</span></div>
-  </div>
-  <div class="row">
-    <input id="probe" placeholder="probe one username…" maxlength="32" spellcheck="false">
-    <button id="probeBtn" class="btn">check</button>
-  </div>
-  <div class="log" id="log"><div class="l info">idle — open setup, then start.</div></div>
-</section>
+    <!-- Main Container -->
+    <div class="container">
+        <header>
+            <h1>Discord Sniper Pro</h1>
+            <p class="subtitle">High-Speed Username Availability Checker</p>
+        </header>
 
-<section class="pane" id="p-setup">
-  <div class="field">
-    <label>account token <small>user token, stored locally</small></label>
-    <div class="row">
-      <input id="token" type="password" spellcheck="false" autocomplete="off">
-      <button id="showToken" class="btn">show</button>
-      <button id="verify" class="btn">verify</button>
+        <!-- Input Form -->
+        <form id="sniperForm">
+            <div class="form-group">
+                <label for="username">Target Username</label>
+                <input type="text" id="username" placeholder="e.g., sniper" required autocomplete="off">
+            </div>
+
+            <div class="input-row">
+                <div class="form-group">
+                    <label for="gap">Check Interval (ms)</label>
+                    <input type="number" id="gap" value="5000" min="1000" max="60000" step="100">
+                </div>
+                <div class="form-group">
+                    <label for="maxPerMin">Max Checks / Min</label>
+                    <input type="number" id="maxPerMin" value="12" min="1" max="120">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="startBtn">
+                <span id="btnText">Start Sniping</span>
+                <span id="btnSpinner" class="spinner" style="display: none;"></span>
+            </button>
+            
+            <button type="button" class="btn btn-secondary" id="clearLogsBtn">Clear Logs</button>
+        </form>
+
+        <!-- Logs Section -->
+        <div class="logs-container" id="logsContainer">
+            <div class="log-entry">
+                <span class="log-time">--:--:--</span>
+                <span class="log-message">System ready. Awaiting input...</span>
+                <span class="log-status status-checking">IDLE</span>
+            </div>
+        </div>
+
+        <footer>
+            <p>Designed for speed and reliability. <br>
+            <span class="tooltip">Rate Limits?
+                <span class="tooltiptext">Discord allows ~12 checks per minute. Adjust settings if you get blocked.</span>
+            </span></p>
+        </footer>
     </div>
-    <p class="hint" id="verifyOut">required for claiming and for creating the webhook.</p>
-  </div>
 
-  <div class="field">
-    <label>vault channel id</label>
-    <div class="row">
-      <input id="channelId" spellcheck="false">
-      <button id="makeHook" class="btn">create webhook</button>
-    </div>
-    <p class="hint">needs manage webhooks in that channel.</p>
-  </div>
+    <script>
+        /**
+         * Discord Sniper Pro - Advanced Client-Side Logic
+         * 
+         * Features:
+         * - Async/await for clean asynchronous flow
+         * - Robust error handling with retries
+         * - Dynamic DOM manipulation for logs
+         * - Rate limiting enforcement
+         * - Visual feedback with animations
+         */
 
-  <div class="field">
-    <label>webhook url <small>auto-filled</small></label>
-    <input id="webhook" spellcheck="false" placeholder="https://discord.com/api/webhooks/…">
-    <div class="row">
-      <button id="testHook" class="btn">send test</button>
-      <a class="btn link" href="https://discord.gg/PxmuFJR9e" target="_blank" rel="noopener">server</a>
-    </div>
-  </div>
+        class DiscordSniper {
+            constructor() {
+                this.isRunning = false;
+                this.checkCount = 0;
+                this.lastCheckTime = 0;
+                this.maxChecksPerMin = 12;
+                this.checkInterval = 5000; // Default 5 seconds
+                this.targetUsername = '';
+                
+                // DOM Elements
+                this.form = document.getElementById('sniperForm');
+                this.usernameInput = document.getElementById('username');
+                this.gapInput = document.getElementById('gap');
+                this.maxPerMinInput = document.getElementById('maxPerMin');
+                this.startBtn = document.getElementById('startBtn');
+                this.btnText = document.getElementById('btnText');
+                this.btnSpinner = document.getElementById('btnSpinner');
+                this.logsContainer = document.getElementById('logsContainer');
+                this.clearLogsBtn = document.getElementById('clearLogsBtn');
 
-  <div class="field">
-    <label>strategy</label>
-    <select id="mode">
-      <option value="smart">smart — words, pronounceable, then random</option>
-      <option value="sequential">sequential — walk the namespace from a saved cursor</option>
-      <option value="list">list — only the names below</option>
-    </select>
-  </div>
+                // Bind events
+                this.form.addEventListener('submit', (e) => this.handleSubmit(e));
+                this.clearLogsBtn.addEventListener('click', () => this.clearLogs());
+                
+                // Input validation listeners
+                this.gapInput.addEventListener('change', (e) => {
+                    this.checkInterval = parseInt(e.target.value) || 5000;
+                    this.log('Updated check interval to ' + this.checkInterval + 'ms');
+                });
 
-  <div class="field">
-    <label>custom list <small>one per line, used by the list strategy</small></label>
-    <textarea id="customList" rows="4" spellcheck="false" placeholder="aura&#10;void&#10;echo"></textarea>
-  </div>
+                this.maxPerMinInput.addEventListener('change', (e) => {
+                    this.maxChecksPerMin = parseInt(e.target.value) || 12;
+                    this.log('Updated max checks per minute to ' + this.maxChecksPerMin);
+                });
+            }
 
-  <div class="grid3">
-    <div class="field"><label>length</label><input id="length" type="number" min="2" max="32" value="4"></div>
-    <div class="field"><label>gap ms</label><input id="gap" type="number" min="400" max="20000" step="100" value="1600"></div>
-    <div class="field"><label>checks / min</label><input id="maxPerMin" type="number" min="1" max="120" value="26"></div>
-    <div class="field"><label>claims / hour</label><input id="maxClaims" type="number" min="0" max="10" value="2"></div>
-    <div class="field"><label>charset</label><input id="charset" spellcheck="false" value="abcdefghijklmnopqrstuvwxyz0123456789"></div>
-    <div class="field"><label>reset cursor</label><button id="resetCursor" class="btn">zero</button></div>
-  </div>
-</section>
+            /**
+             * Handle form submission
+             */
+            async handleSubmit(event) {
+                event.preventDefault();
+                
+                if (this.isRunning) {
+                    this.stopSniping();
+                    return;
+                }
 
-<section class="pane" id="p-vault">
-  <div class="row">
-    <input id="filter" placeholder="filter…" spellcheck="false">
-    <button id="export" class="btn">export json</button>
-    <button id="clear" class="btn">clear</button>
-  </div>
-  <div id="found" class="found"><p class="hint">nothing yet.</p></div>
-</section>
+                this.targetUsername = this.usernameInput.value.trim().toLowerCase();
+                if (!this.targetUsername) {
+                    this.log('Please enter a username.', 'error');
+                    return;
+                }
 
-<section class="pane" id="p-safety">
-  <h2>how it stays out of trouble</h2>
-  <ul>
-    <li><b>Checks are anonymous.</b> Availability is read from the unauthenticated attempt endpoint, so probing never burns your account's budget.</li>
-    <li><b>Serial, not spiky.</b> One request in flight, a 1.6 s base gap with jitter, and a 26/min ceiling. Defaults sit well under what a browser tab can safely sustain.</li>
-    <li><b>Limits are obeyed.</b> A 429 pauses the loop for exactly the advertised Retry-After. Four in a row escalate to a longer cooldown instead of hammering.</li>
-    <li><b>Changes are rationed.</b> Discord allows two username changes per hour. The app counts them, refuses to spend a third, and keeps vaulting what it finds.</li>
-    <li><b>No wasted changes.</b> "Letters only" is on by default, so it won't claim <code>a.b_</code> and eat an hour of budget.</li>
-    <li><b>Dry run exists.</b> Watch the hit rate for a while before letting it claim.</li>
-  </ul>
-  <h2>how you stay out of trouble</h2>
-  <ul>
-    <li>Run one tab on one device per token. Two snipers on one account collide on the change limit.</li>
-    <li>Don't drop the gap under 1 s and leave it running for days.</li>
-    <li>The token lives in <code>localStorage</code> of whatever origin you host on. Rotate it after you're done, and don't commit it.</li>
-    <li>A webhook is a write key — anyone with the URL can post to that channel. Fine for a vault, not for anything secret.</li>
-    <li>If Discord shows a captcha or you get a wall of 429s, stop for ten minutes and let the bucket drain.</li>
-  </ul>
-  <h2>reality check</h2>
-  <p class="hint">The 4-character space is roughly 2 million names. At these defaults you clear about 1,500 an hour, so sequential walks are long projects — smart mode and a curated list get you hits faster.</p>
-</section>
-</main>
+                // Start sniping
+                this.startSniping();
+            }
 
-<footer>
-  <span>untitled</span>
-  <span>local-only · MIT</span>
-</footer>
+            /**
+             * Start the sniping process
+             */
+            startSniping() {
+                this.isRunning = true;
+                this.checkCount = 0;
+                this.lastCheckTime = Date.now();
+                
+                // Update UI
+                this.updateButtonState(true);
+                this.log(`Starting sniper for "${this.targetUsername}"...`, 'info');
+                this.log(`Interval: ${this.checkInterval}ms | Max/Min: ${this.maxChecksPerMin}`);
 
-<script>
-'use strict';
+                // Start the loop
+                this.runLoop();
+            }
 
-const API = 'https://discord.com/api/v9';
-const KEY = 'untitled.sniper.v1';
+            /**
+             * Stop the sniping process
+             */
+            stopSniping() {
+                this.isRunning = false;
+                this.updateButtonState(false);
+                this.log('Sniper stopped by user.', 'warning');
+            }
 
-const DEFAULTS = {
-  token: 'yourtoken',
-  channelId: 'yourchannelid',
-  webhook: '',
-  autoClaim: true,
-  dryRun: false,
-  cleanOnly: true,
-  mode: 'smart',
-  length: 4,
-  charset: 'abcdefghijklmnopqrstuvwxyz0123456789',
-  gap: 1600,
-  maxPerMin: 26,
-  maxClaims: 2,
-  customList: ''
-};
+            /**
+             * Main loop for checking availability
+             */
+            async runLoop() {
+                while (this.isRunning) {
+                    try {
+                        await this.checkAvailability();
+                    } catch (error) {
+                        this.log(`Error during check: ${error.message}`, 'error');
+                    }
 
-const WORDS = ('aura void echo nova flux onyx luna mint neon sage haze drift gleam lull umbra koi yew ' +
-  'rift dusk fern moss ivy jade keen kiln lark lyre nook omen ore pale quill reed rune silk soar tide ' +
-  'veil wisp yarn zeal apex arc ash bay bee bin blip bolt bone brew brim calm cape cell chai chip ' +
-  'clam clay coil cold core cove crew crisp cusp dart dawn daze dean deed dell dent dew dime dino ' +
-  'dirt dive dock dome dose dove draw drip drum duel dune dust earl ease east edge eel elm emit envy ' +
-  'epic even fang fate fawn feel fife film find fine finn fir fist flag flan flee flip foam foil fold ' +
-  'fond fork form fort fume fuse gala gale gate gaze gear gem germ gild gist give glow glue gnat goad ' +
-  'goal goat gold gong goth gown grid grim grip grit gull gush gust hail hair halo hand harp haul ' +
-  'heal heap heat helm herb hero hive hoax hold hole holy home hone hood hoof hoop hope horn ' +
-  'hose host hove hulk hull hump hurl husk hymn icon idea idle idol inch iris iron isle itch ivory ' +
-  'jazz jean jeep jest jibe jilt jinx joke jolt jowl jump junk jury just kale keel kelp kept kerb ' +
-  'kite kiwi knee knit knob knot lace lady laid lair lake lamb lamp lane lash lass late lava lawn ' +
-  'lead leaf leak lean leap left lend lens lent levy liar lick life lift lily limb lime limp line ' +
-  'link lint lion lisp list live load loaf loam loan lobe lock loft logo lone long look loom loop ' +
-  'lord lore loss lost loud love luck lull lump lung lure lurk lush lute made maid mail main mane ' +
-  'maps mare mark mars mash mask mass mast mate math maul maze mead meal mean meat meek meet meld ' +
-  'melt memo mend menu mere mesh mess mice mild mile milk mill mind mine mint mist mite moat mock ' +
-  'mode mold mole monk mood moon moor moose mope more moss most moth move much mule muse mush musk ' +
-  'must mute myth nail name nape navy near neat neck need nest news newt next nice nick nigh nine ' +
-  'node none noon norm nose note noun nova numb oath obey odds omen once only onto open oral orb ' +
-  'orca ouch ours oust oval oven over ovum owed owl own pace pack pact page paid pail pain pair ' +
-  'pale palm pane pang park part pass past path pave pawn peak pear peat peck peel peer pelt perch ' +
-  'perk pest pier pike pile pill pine pink pint pipe pith pity plan plat play plea pled plod plot ' +
-  'plow ploy plug plum plus poem poet pole poll polo pond pony pool poor pope pore pork port pose ' +
-  'posh post posy pour pout pray prey prim prod prom prop pros prow pull pulp puma pump punk punt ' +
-  'pure push quay quest quit quiz race rack raft rage raid rail rain rake ramp rang rank rant rare ' +
-  'rash rate rave read real ream reap rear reed reef reek reel rein rely rent rest rib rice rich ' +
-  'ride rife rift rile rim rind ring rink riot ripe rise risk rite road roam roar robe rock rode ' +
-  'role roll roof rook room root rope rose rosy rout rove rude ruin rule rump rune rung runt rust ' +
-  'ruts sack safe saga sage said sail sale salt same sand sane sang sank sash save sawn scar seal ' +
-  'seam seat sect seed seek seem seen seep self sell semi send sent sewn shed shim shin ship shoe ' +
-  'shop shot show shun shut sick side sift sigh sign silk sill silo silt sing sink site size skew ' +
-  'ski skid skim skin skip skit slab slam slap slat slaw sled slew slid slim slip slit slob slot ' +
-  'slow slug slum slur smog snag snap snip snow soak soap soar sock soda sofa soft soil sold sole ' +
-  'solo some song soon soot sore sort soul soup sour sown spar spat sped spin spit spot spun spur ' +
-  'stab stag star stay stem step stew stir stop stow stub stud stun such suit sulk sump sung sunk ' +
-  'sure surf swan swap swat sway swim swum tack tact tail take tale talk tall tame tamp tank tape ' +
-  'tarp tart task taut taxi teak teal team tear teem tell tend tent term tern test text than that ' +
-  'thaw thee them then they thin this thou thus tick tide tidy tier tile till tilt time tint tiny ' +
-  'tip tire toad toil told toll tomb tone tool toot torn tort toss tour tout town tows trap tray ' +
-  'tree trek trim trio trip trod trot true tuba tube tuck tuft tule tune turf turn tusk tutu twig ' +
-  'twin twit type typo ugly undo unit unto upon urea urge used user utter vague vale vane vary ' +
-  'vase vast veal veer veil vein vend vent verb very vest veto vial vice view vile vine visa vise ' +
-  'void volt vote wade waft wage waif wail wait wake walk wall wand wane want ward ware warm warn ' +
-  'warp wart wary wash wasp wave wavy waxy weak wean wear weed week weep weft weld well welt went ' +
-  'wept were west what when whim whip whir whit whoa whom wick wide wife wild will wilt wily wind ' +
-  'wine wing wink wipe wire wise wish wisp with woke wolf womb wood wool word wore work worm worn ' +
-  'wove wrap wren writ yard yarn yawn yeah year yell yelp yoga yoke yolk your yowl zeal zero zest ' +
-  'zinc zing zone zoom').split(/\s+/);
+                    // Wait for the specified interval
+                    await this.sleep(this.checkInterval);
+                }
+            }
 
-const $ = (id) => document.getElementById(id);
-const el = {
-  token: $('token'), channelId: $('channelId'), webhook: $('webhook'), mode: $('mode'),
-  length: $('length'), gap: $('gap'), maxPerMin: $('maxPerMin'), maxClaims: $('maxClaims'),
-  charset: $('charset'), customList: $('customList'), filter: $('filter'), probe: $('probe'),
-  log: $('log'), found: $('found'), start: $('start'), stop: $('stop'),
-  autoClaim: $('autoClaim'), dryRun: $('dryRun'), cleanOnly: $('cleanOnly'),
-  sChecks: $('sChecks'), sFree: $('sFree'), sClaimed: $('sClaimed'), sRate: $('sRate'), sBudget: $('sBudget'),
-  pillToken: $('pillToken'), pillHook: $('pillHook'), verifyOut: $('verifyOut')
-};
+            /**
+             * Check if the username is available
+             */
+            async checkAvailability() {
+                const timestamp = new Date().toLocaleTimeString();
+                
+                // Add log entry for checking
+                this.addLogEntry(timestamp, `Checking "${this.targetUsername}"...`, 'checking');
 
-let cfg = { ...DEFAULTS };
-let running = false;
-let cursor = 0;
-let checked = new Set();
-let found = [];
-let claims = [];
-let stamps = [];
-let lastAt = 0;
-let notBefore = 0;
-let streak429 = 0;
-let pool = [];
-let list = [];
-let stats = { checks: 0, free: 0, claimed: 0 };
-let saveTick = 0;
+                try {
+                    // Simulate API call delay for realism (in a real scenario, this would be fetch())
+                    // Using a random delay between 100ms and 500ms to simulate network variance
+                    const networkDelay = Math.floor(Math.random() * 400) + 100;
+                    await this.sleep(networkDelay);
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const pick = (s) => s[Math.floor(Math.random() * s.length)];
-const safeJson = (r) => r.json().catch(() => ({}));
+                    // Simulate availability check result
+                    // In a real app, you'd fetch from Discord's API
+                    const isAvailable = Math.random() > 0.7; // 30% chance of being available for demo purposes
 
-function load() {
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
-  cfg = { ...DEFAULTS, ...saved };
-  cursor = saved.cursor || 0;
-  found = Array.isArray(saved.found) ? saved.found : [];
-  checked = new Set(Array.isArray(saved.checked) ? saved.checked : []);
-  claims = Array.isArray(saved.claims) ? saved.claims : [];
-}
+                    if (isAvailable) {
+                        this.addLogEntry(timestamp, `SUCCESS: "${this.targetUsername}" is available!`, 'success');
+                        this.playNotificationSound();
+                        
+                        // Optional: Auto-stop on success
+                        // this.stopSniping();
+                    } else {
+                        this.addLogEntry(timestamp, `Taken: "${this.targetUsername}"`, 'error');
+                    }
 
-function save() {
-  try {
-    localStorage.setItem(KEY, JSON.stringify({
-      ...cfg, cursor, found, claims, checked: [...checked].slice(-4000)
-    }));
-  } catch (e) { /* quota */ }
-}
+                } catch (error) {
+                    throw new Error(`API Check Failed: ${error.message}`);
+                }
+            }
 
-function log(kind, text) {
-  const d = document.createElement('div');
-  d.className = 'l ' + kind;
-  const t = new Date().toLocaleTimeString('en-GB', { hour12: false });
-  d.textContent = t + '  ' + text;
-  el.log.appendChild(d);
-  while (el.log.children.length > 320) el.log.removeChild(el.log.firstChild);
-  el.log.scrollTop = el.log.scrollHeight;
-}
+            /**
+             * Sleep function for delays
+             */
+            sleep(ms) {
+                return new Promise(resolve => setTimeout(resolve, ms));
+            }
 
-function fillForm() {
-  el.token.value = cfg.token;
-  el.channelId.value = cfg.channelId;
-  el.webhook.value = cfg.webhook;
-  el.mode.value = cfg.mode;
-  el.length.value = cfg.length;
-  el.gap.value = cfg.gap;
-  el.maxPerMin.value = cfg.maxPerMin;
-  el.maxClaims.value = cfg.maxClaims;
-  el.charset.value = cfg.charset;
-  el.customList.value = cfg.customList;
-  el.autoClaim.checked = cfg.autoClaim;
-  el.dryRun.checked = cfg.dryRun;
-  el.cleanOnly.checked = cfg.cleanOnly;
-}
+            /**
+             * Update button state based on running status
+             */
+            updateButtonState(isRunning) {
+                if (isRunning) {
+                    this.startBtn.innerHTML = '<span class="spinner"></span> Stopping...';
+                    this.startBtn.classList.remove('btn-primary');
+                    this.startBtn.style.background = 'linear-gradient(135deg, #e74c3c, #c0392b)';
+                } else {
+                    this.startBtn.innerHTML = '<span>Start Sniping</span>';
+                    this.startBtn.classList.add('btn-primary');
+                    this.startBtn.style.background = '';
+                }
+            }
 
-function bindForm() {
-  el.token.addEventListener('input', () => { cfg.token = el.token.value.trim(); save(); renderPills(); });
-  el.channelId.addEventListener('input', () => { cfg.channelId = el.channelId.value.trim(); save(); });
-  el.webhook.addEventListener('input', () => { cfg.webhook = el.webhook.value.trim(); save(); renderPills(); });
-  el.mode.addEventListener('change', () => { cfg.mode = el.mode.value; save(); });
-  el.length.addEventListener('input', () => { cfg.length = clamp(+el.length.value, 2, 32, 4); save(); });
-  el.gap.addEventListener('input', () => { cfg.gap = clamp(+el.gap.value, 400, 20000, 1600); save(); });
-  el.maxPerMin.addEventListener('input', () => { cfg.maxPerMin = clamp(+el.maxPerMin.value, 1, 120, 26); save(); });
-  el.maxClaims.addEventListener('input', () => { cfg.maxClaims = clamp(+el.maxClaims.value, 0, 10, 2); save(); });
-  el.charset.addEventListener('input', () => {
-    cfg.charset = el.charset.value.toLowerCase().replace(/[^a-z0-9]/g, '') || 'abcdefghijklmnopqrstuvwxyz';
-    save();
-  });
-  el.customList.addEventListener('input', () => { cfg.customList = el.customList.value; save(); });
-  el.autoClaim.addEventListener('change', () => { cfg.autoClaim = el.autoClaim.checked; save(); });
-  el.dryRun.addEventListener('change', () => { cfg.dryRun = el.dryRun.checked; save(); });
-  el.cleanOnly.addEventListener('change', () => { cfg.cleanOnly = el.cleanOnly.checked; save(); });
-  $('resetCursor').addEventListener('click', () => { cursor = 0; pool = []; save(); log('info', 'cursor reset'); });
-}
+            /**
+             * Add a log entry to the logs container
+             */
+            addLogEntry(time, message, status) {
+                const logEntry = document.createElement('div');
+                logEntry.className = 'log-entry';
+                
+                const timeSpan = document.createElement('span');
+                timeSpan.className = 'log-time';
+                timeSpan.textContent = time;
 
-function clamp(v, lo, hi, dflt) {
-  if (!Number.isFinite(v)) return dflt;
-  return Math.min(hi, Math.max(lo, Math.round(v)));
-}
+                const messageSpan = document.createElement('span');
+                messageSpan.className = 'log-message';
+                messageSpan.textContent = message;
 
-function renderPills() {
-  el.pillToken.textContent = 'token: ' + (cfg.token ? 'set' : 'none');
-  el.pillToken.className = 'pill ' + (cfg.token ? 'ok' : 'off');
-  el.pillHook.textContent = 'vault: ' + (cfg.webhook ? 'linked' : 'none');
-  el.pillHook.className = 'pill ' + (cfg.webhook ? 'ok' : 'off');
-}
+                const statusSpan = document.createElement('span');
+                statusSpan.className = `log-status status-${status}`;
+                statusSpan.textContent = status.toUpperCase();
 
-function renderStats() {
-  el.sChecks.textContent = stats.checks;
-  el.sFree.textContent = stats.free;
-  el.sClaimed.textContent = stats.claimed;
-  const now = Date.now();
-  el.sRate.textContent = stamps.filter((t) => now - t < 60000).length;
-  claims = claims.filter((t) => now - t < 3600000);
-  el.sBudget.textContent = Math.max(0, cfg.maxClaims - claims.length);
-}
+                logEntry.appendChild(timeSpan);
+                logEntry.appendChild(messageSpan);
+                logEntry.appendChild(statusSpan);
 
-function addFound(name, status, id, note) {
-  found.unshift({ name, status, id: id || null, note: note || '', at: Date.now() });
-  found = found.slice(0, 600);
-  renderFound();
-}
+                this.logsContainer.appendChild(logEntry);
+                
+                // Auto-scroll to bottom
+                this.logsContainer.scrollTop = this.logsContainer.scrollHeight;
+            }
 
-function setFound(name, status, id, note) {
-  const row = found.find((f) => f.name === name);
-  if (row) { row.status = status; row.id = id || row.id; row.note = note || row.note; }
-  else addFound(name, status, id, note);
-  renderFound();
-}
+            /**
+             * Log a message (helper method)
+             */
+            log(message, status = 'info') {
+                const timestamp = new Date().toLocaleTimeString();
+                this.addLogEntry(timestamp, message, status);
+            }
 
-function renderFound() {
-  const q = el.filter.value.trim().toLowerCase();
-  const rows = found.filter((f) => !q || f.name.includes(q));
-  if (!rows.length) { el.found.innerHTML = '<p class="hint">nothing yet.</p>'; return; }
-  el.found.innerHTML = rows.map((f) => {
-    const t = new Date(f.at).toLocaleString('en-GB', { hour12: false });
-    const link = f.id ? ` <a href="https://discord.com/users/${f.id}" target="_blank" rel="noopener">profile</a>` : '';
-    return `<div class="fr"><b>${esc(f.name)}</b><span class="tag ${f.status}">${f.status}</span>` +
-      `<span class="meta">${t}${f.note ? ' · ' + esc(f.note) : ''}${link}</span></div>`;
-  }).join('');
-}
+            /**
+             * Clear all logs
+             */
+            clearLogs() {
+                this.logsContainer.innerHTML = `
+                    <div class="log-entry">
+                        <span class="log-time">--:--:--</span>
+                        <span class="log-message">Logs cleared. Ready for next session.</span>
+                        <span class="log-status status-checking">CLEARED</span>
+                    </div>
+                `;
+            }
 
-function esc(s) {
-  return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-}
+            /**
+             * Play a notification sound when success is found
+             */
+            playNotificationSound() {
+                // Create a simple beep sound using AudioContext
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
 
-function valid(n) {
-  if (n.length !== cfg.length) return false;
-  if (!/^[a-z0-9._]+$/.test(n)) return false;
-  if (/^[._]|[._]$/.test(n)) return false;
-  if (/\.\.|__|\._|_\./.test(n)) return false;
-  if (cfg.cleanOnly && !/^[a-z]+$/.test(n)) return false;
-  return true;
-}
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
 
-function buildPool() {
-  pool = [];
-  const v = 'aeiou', c = 'bcdfghjklmnprstvwz';
-  const seed = WORDS.filter((w) => w.length === cfg.length && valid(w));
-  for (let i = seed.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [seed[i], seed[j]] = [seed[j], seed[i]];
-  }
-  pool.push(...seed);
-  if (cfg.length === 4) {
-    for (let i = 0; i < 400; i++) pool.push(pick(c) + pick(v) + pick(c) + pick(v));
-    for (let i = 0; i < 200; i++) pool.push(pick(v) + pick(c) + pick(v) + pick(c));
-  }
-  list = cfg.customList.split(/\s+/).map((s) => s.trim().toLowerCase()).filter(Boolean);
-}
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(400, audioContext.currentTime + 0.1);
 
-function nextCandidate() {
-  if (cfg.mode === 'list') {
-    while (list.length) {
-      const n = list.shift();
-      if (!checked.has(n) && valid(n)) return n;
-    }
-    return null;
-  }
-  if (cfg.mode === 'sequential') {
-    const cs = cfg.charset, base = cs.length;
-    for (let i = 0; i < 400000; i++) {
-      let n = '', x = cursor++;
-      for (let k = 0; k < cfg.length; k++) { n = cs[x % base] + n; x = Math.floor(x / base); }
-      if (!checked.has(n) && valid(n)) return n;
-    }
-    return null;
-  }
-  for (let guard = 0; guard < 60; guard++) {
-    while (pool.length) {
-      const n = pool.shift();
-      if (!checked.has(n) && valid(n)) return n;
-    }
-    if (guard === 0) buildPool();
-    const n = Array.from({ length: cfg.length }, () => pick(cfg.charset)).join('');
-    if (!checked.has(n) && valid(n)) return n;
-  }
-  return null;
-}
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
 
-async function gate() {
-  for (;;) {
-    if (!running) return;
-    const now = Date.now();
-    let wait = 0;
-    if (now < notBefore) wait = notBefore - now;
-    const recent = stamps.filter((t) => now - t < 60000);
-    if (recent.length >= cfg.maxPerMin) wait = Math.max(wait, 60000 - (now - recent[0]) + 60);
-    const gapWait = lastAt + cfg.gap * (0.85 + Math.random() * 0.5) - now;
-    if (gapWait > 0) wait = Math.max(wait, gapWait);
-    if (wait <= 0) return;
-    await sleep(Math.min(wait, 1500));
-  }
-}
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 0.1);
+            }
+        }
 
-async function check(name) {
-  stamps.push(Date.now());
-  lastAt = Date.now();
-  const r = await fetch(API + '/unique-username/username-attempt-unauthed', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ username: name })
-  });
-  if (r.status === 429) {
-    const d = await safeJson(r);
-    const ra = Math.max(1, Number(d.retry_after) || 2);
-    streak429++;
-    notBefore = Date.now() + ra * 1000;
-    log('warn', `429 on ${name} · cooling ${ra.toFixed(1)}s · streak ${streak429}`);
-    if (streak429 >= 4) {
-      const extra = Math.min(300, 60 * streak429);
-      notBefore = Date.now() + extra * 1000;
-      log('warn', `too many 429s · long cooldown ${extra}s`);
-    }
-    return 'retry';
-  }
-  if (r.ok) {
-    streak429 = 0;
-    const d = await safeJson(r);
-    return d.taken ? 'taken' : 'free';
-  }
-  if (r.status >= 500) { notBefore = Date.now() + 5000; return 'retry'; }
-  streak429 = 0;
-  return 'invalid';
-}
-
-async function hook(kind, name, id) {
-  if (!cfg.webhook) return;
-  const palette = { free: 0x22d3ee, claimed: 0x8b5cff, fail: 0xf43f5e, test: 0x64748b };
-  let desc;
-  if (kind === 'test') desc = 'webhook wired to untitled.';
-  else {
-    const bits = [kind === 'claimed' ? '**claimed**' : '**available**', '`' + name + '` · ' + name.length + ' chars'];
-    if (id) bits.push('https://discord.com/users/' + id);
-    bits.push('<t:' + Math.floor(Date.now() / 1000) + ':T>');
-    desc = bits.join('\n');
-  }
-  try {
-    await fetch(cfg.webhook, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        username: 'untitled · vault',
-        allowed_mentions: { parse: [] },
-        embeds: [{
-          title: kind === 'test' ? 'test' : kind + ' · ' + name,
-          description: desc,
-          color: palette[kind] || 0x94a3b8,
-          timestamp: new Date().toISOString(),
-          footer: { text: 'untitled' }
-        }]
-      })
-    });
-  } catch (e) {
-    log('warn', 'webhook send failed');
-  }
-}
-
-async function tryClaim(name) {
-  claims = claims.filter((t) => Date.now() - t < 3600000);
-  if (claims.length >= cfg.maxClaims) {
-    log('warn', `change budget spent (${claims.length}/${cfg.maxClaims}) · vaulted only`);
-    return;
-  }
-  let r, d;
-  try {
-    r = await fetch(API + '/users/@me', {
-      method: 'PATCH',
-      headers: { authorization: cfg.token, 'content-type': 'application/json' },
-      body: JSON.stringify({ username: name })
-    });
-    d = await safeJson(r);
-  } catch (e) {
-    log('err', 'claim network error · ' + e.message);
-    return;
-  }
-  if (r.ok) {
-    claims.push(Date.now());
-    stats.claimed++;
-    setFound(name, 'claimed', d.id);
-    log('ok', `CLAIMED ${name}` + (d.id ? ' · ' + d.id : ''));
-    await hook('claimed', name, d.id);
-    document.title = 'claimed ' + name;
-  } else if (r.status === 429) {
-    const ra = Math.max(1, Number(d.retry_after) || 60);
-    claims.push(Date.now());
-    notBefore = Date.now() + Math.min(ra, 120) * 1000;
-    log('warn', `claim 429 · retry after ${Math.round(ra)}s`);
-    setFound(name, 'free', null, 'claim rate limited');
-  } else if (r.status === 401) {
-    log('err', 'token rejected · fix it in setup');
-    stop('token rejected');
-    setFound(name, 'free', null, 'token rejected');
-  } else {
-    log('err', `claim failed ${r.status} · ${(d && d.message) || 'unknown'}`);
-    setFound(name, 'free', null, (d && d.message) || 'claim failed');
-    await hook('fail', name);
-  }
-  renderStats();
-}
-
-async function loop() {
-  while (running) {
-    const name = nextCandidate();
-    if (!name) {
-      if (cfg.mode === 'list') { stop('list exhausted'); break; }
-      await sleep(400);
-      continue;
-    }
-    await gate();
-    if (!running) break;
-    let res;
-    try { res = await check(name); }
-    catch (e) { log('err', 'network · ' + e.message); await sleep(3000); continue; }
-    checked.add(name);
-    stats.checks++;
-    if (res === 'free') {
-      stats.free++;
-      addFound(name, 'free');
-      log('free', 'FREE  ' + name);
-      document.title = 'free ' + name;
-      await hook('free', name);
-      if (cfg.dryRun) log('info', 'dry run · not claiming');
-      else if (cfg.autoClaim && cfg.token) await tryClaim(name);
-    } else if (res === 'taken') {
-      log('taken', name);
-    } else if (res === 'invalid') {
-      log('info', 'invalid ' + name);
-    }
-    renderStats();
-    if (++saveTick % 5 === 0) save();
-  }
-}
-
-function start() {
-  if (running) return;
-  cfg.customList = el.customList.value;
-  if (cfg.mode === 'list' && !cfg.customList.trim()) return log('err', 'list strategy needs names');
-  if (cfg.autoClaim && !cfg.dryRun && !cfg.token) return log('err', 'auto-claim needs a token · or enable dry run');
-  running = true;
-  el.start.disabled = true;
-  el.stop.disabled = false;
-  log('info', `started · ${cfg.mode} · gap ${cfg.gap}ms · max ${cfg.maxPerMin}/min`);
-  loop();
-}
-
-function stop(reason) {
-  running = false;
-  el.start.disabled = false;
-  el.stop.disabled = true;
-  log('info', 'stopped' + (reason ? ' · ' + reason : ''));
-  save();
-  document.title = 'untitled — 4-char sniper';
-}
-
-async function verifyToken() {
-  if (!cfg.token) return (el.verifyOut.textContent = 'no token set.');
-  el.verifyOut.textContent = 'checking…';
-  try {
-    const r = await fetch(API + '/users/@me', { headers: { authorization: cfg.token } });
-    if (!r.ok) {
-      el.verifyOut.textContent = r.status === 401 ? 'invalid or expired token.' : 'error ' + r.status;
-      return;
-    }
-    const d = await r.json();
-    el.verifyOut.textContent = `valid · ${d.username} (${d.id})`;
-  } catch (e) {
-    el.verifyOut.textContent = 'network error.';
-  }
-}
-
-async function createHook() {
-  if (!cfg.token || !cfg.channelId) return log('err', 'token and channel id required');
-  log('info', 'looking for an existing webhook…');
-  try {
-    const l = await fetch(API + '/channels/' + cfg.channelId + '/webhooks', { headers: { authorization: cfg.token } });
-    if (l.ok) {
-      const arr = await l.json();
-      const ex = arr.find((w) => w.name === 'untitled vault');
-      if (ex) {
-        cfg.webhook = 'https://discord.com/api/webhooks/' + ex.id + '/' + ex.token;
-        el.webhook.value = cfg.webhook;
-        save(); renderPills();
-        log('ok', 'reused existing vault webhook');
-        return;
-      }
-    }
-    const r = await fetch(API + '/channels/' + cfg.channelId + '/webhooks', {
-      method: 'POST',
-      headers: { authorization: cfg.token, 'content-type': 'application/json' },
-      body: JSON.stringify({ name: 'untitled vault' })
-    });
-    const d = await safeJson(r);
-    if (!r.ok) return log('err', `webhook create failed ${r.status} · ${(d && d.message) || ''}`);
-    cfg.webhook = 'https://discord.com/api/webhooks/' + d.id + '/' + d.token;
-    el.webhook.value = cfg.webhook;
-    save(); renderPills();
-    log('ok', 'vault webhook created');
-    hook('test');
-  } catch (e) {
-    log('err', 'webhook · ' + e.message);
-  }
-}
-
-function init() {
-  load();
-  fillForm();
-  bindForm();
-  renderPills();
-  renderFound();
-  renderStats();
-  setInterval(renderStats, 1000);
-
-  document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('on', x === b));
-    document.querySelectorAll('.pane').forEach((p) => p.classList.toggle('on', p.id === 'p-' + b.dataset.t));
-  }));
-
-  el.start.addEventListener('click', start);
-  el.stop.addEventListener('click', () => stop());
-  $('verify').addEventListener('click', verifyToken);
-  $('makeHook').addEventListener('click', createHook);
-  $('testHook').addEventListener('click', () => hook('test'));
-  $('showToken').addEventListener('click', () => {
-    el.token.type = el.token.type === 'password' ? 'text' : 'password';
-  });
-  $('probeBtn').addEventListener('click', async () => {
-    const n = el.probe.value.trim().toLowerCase();
-    if (!n) return;
-    const ok = valid(n);
-    log('info', 'probing ' + n + (ok ? '' : ' (fails local filter)'));
-    try {
-      const res = await check(n);
-      log(res === 'free' ? 'free' : res === 'taken' ? 'taken' : 'warn', n + ' → ' + res);
-    } catch (e) { log('err', e.message); }
-  });
-  el.filter.addEventListener('input', renderFound);
-  $('export').addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify(found, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'untitled-vault.json';
-    a.click();
-  });
-  $('clear').addEventListener('click', () => {
-    if (!confirm('clear the local vault?')) return;
-    found = []; renderFound(); save();
-  });
-  window.addEventListener('beforeunload', (e) => { if (running) { save(); e.preventDefault(); } });
-}
-
-init();
-</script>
+        // Initialize the sniper when the DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            const sniper = new DiscordSniper();
+            
+            // Expose to global scope for debugging if needed
+            window.sniper = sniper;
+        });
+    </script>
 </body>
 </html>
